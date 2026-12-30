@@ -1,0 +1,42 @@
+name: Feature request
+description: Propose a new capability or a change to an existing one.
+labels: ["enhancement", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Describe the user problem and the desired behavior. You do not need to provide an architectural design or implementation plan.
+  - type: checkboxes
+    id: preflight
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched existing issues and pull requests for this request.
+          required: true
+        - label: I checked the `.out-of-scope/` folder, and this request has not been rejected before.
+          required: true
+        - label: This issue is about one problem.
+          required: true
+        - label: I removed credentials, account data, and local absolute paths from the text and screenshots.
+          required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: User problem
+      description: What situation is difficult or impossible today, who runs into it, and what would solving it make easier?
+    validations:
+      required: true
+  - type: textarea
+    id: desired-behavior
+    attributes:
+      label: Desired behavior
+      description: What should the product do?
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives and workarounds
+      description: What do you do today, and what else did you consider?
+    validations:
+      required: false

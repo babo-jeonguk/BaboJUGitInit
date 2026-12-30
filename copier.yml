@@ -1,0 +1,54 @@
+_min_copier_version: "9"
+_subdirectory: templates
+
+project_name:
+  type: str
+  help: Project name
+
+description:
+  type: str
+  help: One-line project description
+  default: "TODO: describe this project."
+
+author:
+  type: str
+  help: Author name
+  default: YOUR NAME
+
+language:
+  type: str
+  help: Language template
+  choices:
+    - python
+    - node-ts
+
+year:
+  type: str
+  help: Year of creation
+  default: "{{ '%Y' | strftime }}"
+
+# Computed values. An empty directory name leaves that directory out.
+common:
+  type: str
+  default: "."
+  when: false
+
+python:
+  type: str
+  default: "{{ '.' if language == 'python' else '' }}"
+  when: false
+
+node_ts:
+  type: str
+  default: "{{ '.' if language == 'node-ts' else '' }}"
+  when: false
+
+package_name:
+  type: str
+  default: "{{ project_name | lower | regex_replace('[^a-z0-9]+', '_') | trim('_') | regex_replace('^([0-9])', '_\\\\1') or 'app' }}"
+  when: false
+
+node_package_name:
+  type: str
+  default: "{{ project_name | lower | regex_replace('[^a-z0-9]+', '-') | trim('-') or 'app' }}"
+  when: false

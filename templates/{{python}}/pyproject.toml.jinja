@@ -1,0 +1,86 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "{{package_name}}"
+version = "0.1.0"
+description = "{{description}}"
+readme = "README.md"
+requires-python = ">=3.14"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "{{author}}" }]
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "mypy>=2.5",
+    "pre-commit>=4.7",
+    "pytest>=9.2",
+    "ruff>=0.17.8",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/{{package_name}}"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["scripts"]
+addopts = "-q --strict-config --strict-markers"
+filterwarnings = ["error"]
+xfail_strict = true
+
+[tool.mypy]
+files = ["scripts", "src", "tests"]
+strict = true
+warn_unreachable = true
+enable_error_code = [
+    "deprecated",
+    "exhaustive-match",
+    "ignore-without-code",
+    "possibly-undefined",
+    "redundant-expr",
+    "truthy-bool",
+    "unused-awaitable",
+]
+
+[tool.ruff]
+line-length = 100
+src = ["scripts", "src", "tests"]
+
+[tool.ruff.lint]
+select = [
+    "ARG",   # unused arguments
+    "ASYNC", # blocking calls and lost cancellation in async code
+    "B",     # likely bugs
+    "BLE",   # blind except
+    "C4",    # comprehensions
+    "C901",  # functions with too many branches
+    "DTZ",   # naive datetimes
+    "E",     # pycodestyle errors
+    "ERA",   # commented-out code
+    "F",     # pyflakes
+    "G",     # logging format
+    "I",     # import order
+    "LOG",   # logging misuse
+    "PERF",  # wasteful loops
+    "PGH",   # blanket type and lint suppressions
+    "PIE",   # unnecessary code
+    "PLE",   # pylint errors
+    "PLW",   # pylint warnings
+    "PT",    # pytest style
+    "RET",   # return consistency
+    "RUF",   # Ruff's own rules, including unused suppressions
+    "S",     # security
+    "SIM",   # simplifications
+    "SLF",   # private member access
+    "TID",   # relative and banned imports
+    "TRY",   # exception handling
+    "UP",    # outdated syntax
+    "W",     # pycodestyle warnings
+]
+ignore = ["TRY003"] # messages may be written where the error is raised
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101"] # pytest assertions

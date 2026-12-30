@@ -1,0 +1,1 @@
+- Run one test: `npm test -- <file> -t "<test name>"`

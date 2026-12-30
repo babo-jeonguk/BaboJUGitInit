@@ -1,0 +1,21 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors
+.idea/
+.vscode/
+*.swp
+*~
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Local tooling / scratch
+node_modules/
+.venv/
+__pycache__/
+.scratch/
+.tmp/

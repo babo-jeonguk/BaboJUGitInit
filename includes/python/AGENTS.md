@@ -1,0 +1,1 @@
+- Run one test: `uv run pytest <file>::<test>`

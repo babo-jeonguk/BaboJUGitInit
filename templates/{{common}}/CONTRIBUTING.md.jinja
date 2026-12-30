@@ -1,0 +1,29 @@
+# Contributing Guide
+
+Before you write anything here, read [docs/agents/public-content.md](docs/agents/public-content.md).
+
+## Report a Problem
+
+- Open a [bug report](../../issues/new?template=bug.yml) or a [feature request](../../issues/new?template=feature.yml). Maintainers design the solution and write the specs and tickets.
+- Report security vulnerabilities privately, as described in [SECURITY.md](SECURITY.md).
+
+## Propose a Change
+
+For a non-trivial change, open the pull request once a maintainer has labelled its issue `ready-for-agent` or `ready-for-human`. Small fixes, such as typos, can go straight to a pull request.
+
+## Make the Change
+
+{% include "includes/" ~ language ~ "/CONTRIBUTING.md" %}
+```bash
+scripts/setup.sh   # dependencies and commit hooks
+```
+
+- Write code that meets [docs/agents/CODING_STANDARDS.md](docs/agents/CODING_STANDARDS.md). Reviews check against it.
+- Test and check it as described in [docs/agents/verification.md](docs/agents/verification.md).
+- Use the domain terms and ADRs described in [docs/agents/domain.md](docs/agents/domain.md).
+- Before editing a document, read [docs/agents/documentation.md](docs/agents/documentation.md).
+
+## Open a Pull Request
+
+- Fill in every section of `.github/pull_request_template.md`.
+- When opening it from a fork, use a fork in your personal account and keep **Allow edits from maintainers** enabled. Maintainers may push follow-up commits directly to your branch.

@@ -1,0 +1,67 @@
+name: Bug report
+description: Report behavior that is broken or has regressed.
+labels: ["bug", "needs-triage"]
+body:
+  - type: checkboxes
+    id: preflight
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched existing issues and pull requests for this problem.
+          required: true
+        - label: This issue is about one problem.
+          required: true
+        - label: I removed credentials, account data, and local absolute paths from the text, logs, and screenshots.
+          required: true
+  - type: textarea
+    id: current-behavior
+    attributes:
+      label: Current behavior
+      description: What happened? Include the exact observed result, with a screenshot if it helps.
+    validations:
+      required: true
+  - type: textarea
+    id: expected-behavior
+    attributes:
+      label: Expected behavior
+      description: What should have happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: List the smallest sequence that reproduces the problem. Say if it is intermittent.
+      placeholder: |
+        1. ...
+        2. ...
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Version and environment
+      description: The version or commit you used, your operating system, and relevant runtime or tool versions.
+      placeholder: |
+        Version: 0.1.0, or a commit SHA
+        OS: Ubuntu 24.04
+        Runtime: Node.js 24.0.0
+    validations:
+      required: true
+  - type: input
+    id: last-working
+    attributes:
+      label: Last working version or commit
+      description: Fill this in if it worked before.
+      placeholder: "e.g. 0.1.0 or a commit SHA"
+    validations:
+      required: false
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: Paste only the relevant output.
+      render: text
+    validations:
+      required: false
