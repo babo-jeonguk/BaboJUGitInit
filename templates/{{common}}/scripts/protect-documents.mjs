@@ -17,40 +17,39 @@ function isProtected(file) {
   );
 }
 
+const prefixes = ["*** Add File: ", "*** Update File: ", "*** Delete File: ", "*** Move to: "];
+
+const editedFiles = {
+  claude: (input) => [input.tool_input.file_path],
+  codex: (input) =>
+    input.tool_input.command.split("\n").flatMap((line) => {
+      const prefix = prefixes.find((prefix) => line.startsWith(prefix));
+      return prefix ? [line.slice(prefix.length)] : [];
+    }),
+  antigravity: (input) => [input.toolCall.args.Path],
+};
+
+export function denialReason(files) {
+  const paths = files.filter(isProtected);
+  if (!paths.length) return undefined;
+  return (
+    "Protected document: " +
+    paths.join(", ") +
+    ". Leave it as it is, finish the rest of the task, and report what should change and why to the maintainer."
+  );
+}
+
 export function decide(client, input) {
-  if (client === "codex") {
-    const prefixes = ["*** Add File: ", "*** Update File: ", "*** Delete File: ", "*** Move to: "];
-    const paths = input.tool_input.command
-      .split("\n")
-      .flatMap((line) => {
-        const prefix = prefixes.find((prefix) => line.startsWith(prefix));
-        return prefix ? [line.slice(prefix.length)] : [];
-      })
-      .filter(isProtected);
-    if (!paths.length) return undefined;
-    return {
-      hookSpecificOutput: {
-        hookEventName: "PreToolUse",
-        permissionDecision: "deny",
-        permissionDecisionReason:
-          "Protected document: " +
-          paths.join(", ") +
-          ". This document is protected; do not change it another way. Report what should change and why to the maintainer.",
-      },
-    };
-  }
-  if (client === "antigravity") {
-    const target = input.toolCall.args.Path;
-    if (!isProtected(target)) return undefined;
-    return {
-      decision: "force_ask",
-      reason:
-        "Protected document: " +
-        target +
-        ". This document is protected and needs the maintainer's approval.",
-    };
-  }
-  return undefined;
+  const reason = denialReason(editedFiles[client](input));
+  if (!reason) return undefined;
+  if (client === "antigravity") return { decision: "deny", reason };
+  return {
+    hookSpecificOutput: {
+      hookEventName: "PreToolUse",
+      permissionDecision: "deny",
+      permissionDecisionReason: reason,
+    },
+  };
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {

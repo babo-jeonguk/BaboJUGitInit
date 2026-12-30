@@ -1,6 +1,6 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
-  "ignoreFiles": ["scripts/protect-documents.mjs"],
+  "ignoreFiles": [".opencode/plugins/protect-documents.js", "scripts/protect-documents.mjs"],
   "rules": {
     "cycles": "error"
   }
