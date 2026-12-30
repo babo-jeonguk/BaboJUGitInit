@@ -1,0 +1,17 @@
+{
+  "description": "Deny edits to protected documents, because Codex hooks cannot ask for approval.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "^apply_patch$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$(git rev-parse --show-toplevel)/scripts/protect-documents.mjs\" codex",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

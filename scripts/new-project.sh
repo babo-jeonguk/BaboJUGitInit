@@ -20,9 +20,10 @@ Options:
                           (default: the latest tag)
   -d, --description TEXT  Project description (default: "TODO: describe this project.")
   -a, --author NAME       Author name (default: git config user.name)
-      --no-git            Skip git init, initial commit, and pre-commit install
+      --no-git            Skip git init, initial commit, pre-commit install, and Codex trust
       --no-commit         Run git init but skip the initial commit
       --no-hooks          Skip pre-commit install
+      --no-codex-trust    Do not trust the project and its hook in your Codex settings
   -h, --help              Show this help
 
 Examples:
@@ -52,6 +53,7 @@ REF=""
 DO_GIT=1
 DO_COMMIT=1
 DO_HOOKS=1
+DO_CODEX_TRUST=1
 
 while [ $# -gt 0 ]; do
   case "$1" in
@@ -82,6 +84,7 @@ while [ $# -gt 0 ]; do
       DO_GIT=0
       DO_COMMIT=0
       DO_HOOKS=0
+      DO_CODEX_TRUST=0
       shift
       ;;
     --no-commit)
@@ -90,6 +93,10 @@ while [ $# -gt 0 ]; do
       ;;
     --no-hooks)
       DO_HOOKS=0
+      shift
+      ;;
+    --no-codex-trust)
+      DO_CODEX_TRUST=0
       shift
       ;;
     --)
@@ -193,6 +200,12 @@ if [ "$DO_GIT" -eq 1 ]; then
       echo "note: 'pre-commit' not found. Install it and run 'pre-commit install' in the project."
     fi
   fi
+fi
+
+# 5. Codex skips the hook that protects documents until it is trusted.
+if [ "$DO_CODEX_TRUST" -eq 1 ] && command -v codex >/dev/null 2>&1; then
+  node "$SCRIPT_DIR/trust-codex-hook.mjs" "$TARGET" ||
+    warn "Codex does not trust the project's hook yet; open Codex in the project and run /hooks."
 fi
 
 echo "Created '$PROJECT_NAME' from template '$TEMPLATE' at: $TARGET"
